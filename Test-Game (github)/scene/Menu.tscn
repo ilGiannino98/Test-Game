@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://2oofgi7vn3m1"]
+
+[ext_resource type="Script" uid="uid://beo6gahenn5aa" path="res://script/menu.gd" id="1_jn1v7"]
+[ext_resource type="FontFile" uid="uid://7upwnc4ehwb5" path="res://asset/PixelOperator8.ttf" id="2_rgvae"]
+[ext_resource type="Texture2D" uid="uid://bfa6g50c0jgms" path="res://asset/background.png" id="3_n5gji"]
+
+[node name="menu" type="Control" unique_id=1427332041]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jn1v7")
+
+[node name="Button2" type="Button" parent="." unique_id=1430258489]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.5
+offset_top = 46.0
+offset_right = 35.5
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_rgvae")
+text = "Quit"
+
+[node name="Button" type="Button" parent="." unique_id=277276500]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.5
+offset_top = -23.5
+offset_right = 36.5
+offset_bottom = 23.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_rgvae")
+text = "PLAY"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2111682800]
+show_behind_parent = true
+z_index = -5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_n5gji")
+expand_mode = 1
+
+[node name="Button3" type="Button" parent="." unique_id=1334992053]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 31.0
+offset_right = 129.0
+offset_bottom = 71.0
+text = "TEST-GAME"
+
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

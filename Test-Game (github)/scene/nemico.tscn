@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c0a2ycxod1fxe"]
+
+[ext_resource type="Script" uid="uid://1di5lwycwut2" path="res://script/nemico.gd" id="1_4vymo"]
+[ext_resource type="Texture2D" uid="uid://bv7qnn0agnipk" path="res://asset/frog-idle.png" id="1_c5l5x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vymo"]
+atlas = ExtResource("1_c5l5x")
+region = Rect2(0, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqosa"]
+atlas = ExtResource("1_c5l5x")
+region = Rect2(35, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkwl8"]
+atlas = ExtResource("1_c5l5x")
+region = Rect2(70, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0wc7"]
+atlas = ExtResource("1_c5l5x")
+region = Rect2(105, 0, 35, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ds7r4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vymo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqosa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkwl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0wc7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jbjjg"]
+radius = 8.062258
+
+[node name="nemico" type="CharacterBody2D" unique_id=1566298925]
+script = ExtResource("1_4vymo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1855613282]
+sprite_frames = SubResource("SpriteFrames_ds7r4")
+autoplay = "default"
+frame_progress = 0.15002233
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2045703714]
+position = Vector2(-2, 0)
+shape = SubResource("CircleShape2D_jbjjg")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=849944885]
+rect = Rect2(-16, -10, 30, 22)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

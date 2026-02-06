@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ub4yuww8wbwa"]
+
+[ext_resource type="Script" uid="uid://cp2lt02eoy2xy" path="res://script/easter_egg.gd" id="1_hkx66"]
+
+[node name="Node" type="Node" unique_id=1729031551]
+script = ExtResource("1_hkx66")
+
+[node name="Label" type="Label" parent="." unique_id=1361544316]
+offset_left = 18.0
+offset_top = 50.0
+offset_right = 119.0
+offset_bottom = 234.0
+text = "YOOOO
+YOU HAVE 
+FIND THE
+EASTER-EGG"
+
+[node name="Button" type="Button" parent="." unique_id=1873700268]
+offset_top = 177.0
+offset_right = 135.0
+offset_bottom = 241.0
+theme_override_font_sizes/font_size = 20
+text = "get back to 
+the menu"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

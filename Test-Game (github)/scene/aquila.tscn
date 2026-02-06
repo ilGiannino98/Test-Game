@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://be2ynktrt2hmf"]
+
+[ext_resource type="Script" uid="uid://1di5lwycwut2" path="res://script/nemico.gd" id="1_5v14f"]
+[ext_resource type="Texture2D" uid="uid://chlsbqpp6klva" path="res://asset/eagle-attack.png" id="2_5v14f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8k32y"]
+atlas = ExtResource("2_5v14f")
+region = Rect2(0, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj87a"]
+atlas = ExtResource("2_5v14f")
+region = Rect2(40, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqe50"]
+atlas = ExtResource("2_5v14f")
+region = Rect2(80, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptvai"]
+atlas = ExtResource("2_5v14f")
+region = Rect2(120, 0, 40, 41)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ds7r4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8k32y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mj87a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqe50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptvai")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jbjjg"]
+
+[node name="aquila" type="CharacterBody2D" unique_id=1566298925]
+script = ExtResource("1_5v14f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1855613282]
+position = Vector2(-1, 6)
+sprite_frames = SubResource("SpriteFrames_ds7r4")
+autoplay = "default"
+frame_progress = 0.23606285
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2045703714]
+position = Vector2(-5, 9)
+shape = SubResource("CircleShape2D_jbjjg")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=849944885]
+position = Vector2(-4, -2)
+rect = Rect2(-16, -10, 36, 40)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

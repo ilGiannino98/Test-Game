@@ -1,0 +1,15 @@
+extends CharacterBody2D
+
+
+
+func _physics_process(_delta: float) -> void:
+
+	# Handle jump.
+		velocity.x = -100
+
+	
+		move_and_slide()
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	queue_free()
